@@ -1,0 +1,39 @@
+habit-tracker-frontend/
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+├── src/
+│   ├── app/                  # Next.js App Router (or pages/ for Pages Router)
+│   │   ├── (auth)/           # Authentication routes (login, register)
+│   │   ├── dashboard/        # Main habit dashboard route
+│   │   ├── social/           # Leaderboards, accountability partners
+│   │   ├── layout.tsx        # Global layout (Sidebar, Navbar)
+│   │   └── page.tsx          # Landing page
+│   │
+│   ├── components/           # Reusable React Components
+│   │   ├── ui/               # Generic UI library (Buttons, Modals, Inputs - Radix/shadcn)
+│   │   ├── habits/           # Habit-specific components
+│   │   │   ├── HabitCard.tsx
+│   │   │   ├── HabitsDashboard.tsx
+│   │   │   ├── StreakCounter.tsx
+│   │   │   └── HeatmapChart.tsx
+│   │   └── social/           # Social components (Feeds, LeaderboardRow)
+│   │
+│   ├── store/                # Zustand / Redux Global State
+│   │   ├── useHabitStore.ts  # Caches habits, handles optimistic UI updates
+│   │   ├── useUserStore.ts   # Caches XP, level, profile
+│   │   └── useAuthStore.ts   # Session management
+│   │
+│   ├── hooks/                # Custom React Hooks
+│   │   ├── useHabitLogic.ts  # Extracts business logic for completing habits
+│   │   └── useTimezone.ts    # Manages local vs UTC date resolution
+│   │
+│   ├── lib/                  # Utilities and 3rd party config
+│   │   ├── api.ts            # Axios / Fetch wrappers for backend API
+│   │   ├── utils.ts          # Tailwind merge (clsx, twMerge)
+│   │   └── dateUtils.ts      # date-fns / dayjs wrappers for timezone safe math
+│   │
+│   └── types/                # TypeScript Interfaces
+│       ├── index.ts          # Generic types
+│       └── habit.ts          # Habit, FrequencyConfig, HabitLog interfaces
+└── public/                   # Static assets (icons, badges, illustrations)
